@@ -11,11 +11,11 @@ LogLens runs locally. It reads your CSV file but does not modify it, and it does
 ## Requirements
 
 - **Python 3.10 or newer.**
-- LogLens uses only the Python standard library. You do not need `pip install`, any third-party packages, or a network connection.
+- LogLens uses only the Python standard library. You do not need `pip install` or any third-party packages.
 
 ## Quick start
 
-1. Download the LogLens repository from GitHub and extract it. See [docs/INSTALL.md](docs/INSTALL.md) for step-by-step instructions.
+1. Download the LogLens repository from GitHub and extract it. See the [installation guide](docs/INSTALL.md) for step-by-step instructions.
 2. Open a terminal and go to the repository root. This is the folder that contains `loglens.py`.
 3. Run LogLens against the included sample file:
 
@@ -23,11 +23,13 @@ LogLens runs locally. It reads your CSV file but does not modify it, and it does
    python loglens.py --file data/sample_logs.csv
    ```
 
-   Expected result:
+   Expected output:
 
    ```text
    Records matching ALL: 6
    ```
+
+> **Note:** On some computers the command is `python3` or `py` instead of `python`. Use whichever works on yours.
 
 ## Usage
 
@@ -55,7 +57,7 @@ Count only `ERROR` records in the sample file:
 python loglens.py --file data/sample_logs.csv --level ERROR
 ```
 
-Expected result:
+Expected output:
 
 ```text
 Records matching ERROR: 2
