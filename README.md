@@ -1,27 +1,87 @@
-# LogLens - find all your log problems fast
+# LogLens
 
-LogLens is a really simple program that tells you what's happening in your logs. It is useful for developers, IT staff, customers, and anybody who has a computer. You don't really need to know anything about log files to get started. It finds problems in your files, so you can use it to make decisions about your system. Your data is always 100% secure.
+LogLens is a local, command-line Python script that **counts the records in a CSV log file**: either all of them, or only those at a chosen log level (`INFO`, `WARN`, or `ERROR`). It does not repair your file or diagnose system failures.
 
-## Requirements and things
+It is designed for students and new technical staff who understand basic CSV files and have used a terminal, but have never used LogLens before.
 
-You need Python. Most computers already have it, and version 3.6 or later should be good enough. It works on Windows, Mac, and Linux. Other than that, there is not much to know.
+## Privacy
 
-## Get started
+LogLens runs locally. It reads your CSV file but does not modify it, and it does not upload, transmit, or store your data outside your computer.
 
-First, get the project files from GitHub. Then install the program using `pip install log-lens` and run it by typing `loglens`. If you can't make it work, see docs/INSTALL.md. You probably won't need those instructions.
+## Requirements
 
-## Using the program
+- **Python 3.10 or newer.**
+- LogLens uses only the Python standard library. You do not need `pip install`, any third-party packages, or a network connection.
 
-Run the following command after you have found the correct folder:
+## Quick start
 
-`loglens --input mylog.csv --severity error`
+1. Download the LogLens repository from GitHub and extract it. See [docs/INSTALL.md](docs/INSTALL.md) for step-by-step instructions.
+2. Open a terminal and go to the repository root. This is the folder that contains `loglens.py`.
+3. Run LogLens against the included sample file:
 
-The software scans your log, fixes mistakes, and shows you what went wrong. You will see a number once it is finished. You can also run it on real production files without worrying about any side effects.
+   ```bash
+   python loglens.py --file data/sample_logs.csv
+   ```
+
+   Expected result:
+
+   ```text
+   Records matching ALL: 6
+   ```
+
+## Usage
+
+Run all commands from the repository root.
+
+```bash
+python loglens.py --file <path-to-your-csv> [--level <LEVEL>]
+```
+
+- `--file` (required): the path to the CSV file to read.
+- `--level` (optional): count only records at this level. Valid values are `INFO`, `WARN`, and `ERROR` (uppercase). If omitted, all records are counted.
+- `--help`: show all valid command-line options.
+
+To see the options in your terminal:
+
+```bash
+python loglens.py --help
+```
+
+### Examples
+
+Count only `ERROR` records in the sample file:
+
+```bash
+python loglens.py --file data/sample_logs.csv --level ERROR
+```
+
+Expected result:
+
+```text
+Records matching ERROR: 2
+```
+
+To count all records, omit `--level` as shown in the [Quick start](#quick-start).
 
 ## Input format
 
-The input should be a CSV file. Log files tend to have fields describing the time and what happened, but LogLens is flexible and will work with whatever columns your monitoring system uses. A small example is included somewhere in this repository.
+Your input must be a CSV file whose header row contains these column names, spelled exactly as shown:
 
-## Questions
+| Column | Contents |
+|---|---|
+| `timestamp` | When the event happened |
+| `level` | The log level: `INFO`, `WARN`, or `ERROR` (uppercase) |
+| `message` | A description of the event |
 
-If something doesn't work, just contact the developers or create an issue. Make sure you describe the problem so somebody can help. This is a basic tool, so the instructions should be pretty obvious.
+A sample file is included at `data/sample_logs.csv`.
+
+## Getting help
+
+If something does not work, first check the [troubleshooting section](docs/INSTALL.md#troubleshooting) of the installation guide. If the problem remains, open an issue on the project's GitHub page and include:
+
+- Your operating system and Python version
+- The exact command you ran
+- The full error message
+- A description of what you expected to happen
+
+> **Do not post private or sensitive log data in a public issue.** Describe the problem in words and, if an example helps, include only a short, sanitized sample with private details removed.
